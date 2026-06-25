@@ -1,0 +1,18 @@
+{
+    "folders":[],
+    "settings":{
+        "mcp":{
+            "servers":{
+                "my-mcp-server-resume": {
+                    "type": "stdio",
+                    "command": "python",
+                    "args": ["D:/Claudeprojects/agent_harness/server.py"]
+                }
+            },
+            "inputs":[]
+        },
+        "chat.disableAIFeatures": false
+    }
+}
+
+

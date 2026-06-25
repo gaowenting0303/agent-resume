@@ -1,0 +1,153 @@
+description: "MCP简历优化系统 - 理工农医法5大领域全量矩阵 Harness 测试"
+
+providers:
+  - id: "file://promptfoo_provider_bridge.py"
+
+prompts:
+  - "{{resume_path}}经历改写策略测试"
+
+tests:
+  # 场景 1：工科领域
+  - vars:
+      resume_path: "fixtures/gong1.md"
+      jd_path: "fixtures/JD_tech.txt"   
+      match_type: "核心匹配"
+      section_name: "AI项目"
+    assert:
+      - type: "javascript"
+        value: "output.length > 50"
+        
+  - vars:
+      resume_path: "fixtures/gong2.md"
+      jd_path: "fixtures/JD_tech.txt"   
+      match_type: "核心匹配"
+      section_name: "开发经历"
+    assert:
+      - type: "icontains"
+        value: "设计"
+
+  - vars:
+      resume_path: "fixtures/gong3.md" 
+      jd_path: "fixtures/JD_tech.txt"   
+      match_type: "核心匹配"
+      section_name: "AI项目"
+    assert:
+      - type: "javascript"
+        value: "(() => { const ok = !output.includes('捏造') && output.length > 0; return ok; })()"
+
+  # 场景 2：理科领域
+  - vars:
+      resume_path: "fixtures/li_1.md"
+      jd_path: "fixtures/JD_sci.txt"   
+      match_type: "次要匹配"
+      section_name: "科研课题"
+    assert:
+      - type: regex
+        value: (相关|应用|对标|一致|迁移)
+
+        
+  - vars:
+      resume_path: "fixtures/li_2.md"
+      jd_path: "fixtures/JD_sci.txt"   
+      match_type: "核心匹配"
+      section_name: "数据分析经历"
+    assert:
+      - type: "javascript"
+        value: "output.length > 30"
+
+  - vars:
+      resume_path: "fixtures/li_3.md"
+      jd_path: "fixtures/JD_sci.txt"
+      match_type: "核心匹配"
+      section_name: "科研课题"
+    assert:
+      - type: "javascript"
+        value: "output.length > 0"
+
+  # 场景 3：农科领域
+  - vars:
+      resume_path: "fixtures/nong1.md"
+      jd_path: "fixtures/JD_agri.txt"   
+      match_type: "核心匹配"
+      section_name: "育种实验"
+    assert:
+      - type: "javascript"
+        value: "(() => { const ok = output.length > 50 && (output.includes('育种') || output.includes('实验')); return ok; })()"
+        
+  - vars:
+      resume_path: "fixtures/nong2.md"
+      jd_path: "fixtures/JD_agri.txt"   
+      match_type: "核心匹配"
+      section_name: "田间管理"
+
+    assert:
+      #不再卡死单一词，只要包含了农科田间管理的核心行业词即放行
+      - type: regex
+        value: (生产|试验|试验管理|实战|实操|作业)
+
+  - vars:
+      resume_path: "fixtures/nong3.md"
+      jd_path: "fixtures/JD_agri.txt"   
+      match_type: "核心匹配"
+      section_name: "育种实验"
+    assert:
+      - type: "javascript"
+        value: "output.length > 0"
+
+
+  # 场景 4：医科领域
+  - vars:
+      resume_path: "fixtures/yi_1.md"
+      jd_path: "fixtures/JD_med.txt"   
+      match_type: "核心匹配"
+      section_name: "临床轮转"
+    assert:
+      - type: "javascript"
+        value: "(() => { const ok = output.length > 50 && (output.includes('临床') || output.includes('医院') || output.includes('病例')); return ok; })()"
+        
+  - vars:
+      resume_path: "fixtures/yi_2.md"
+      jd_path: "fixtures/JD_med.txt"   
+      match_type: "次要匹配"
+      section_name: "医学研究"
+    assert:
+      - type: "javascript"
+        value: "(() => { const ok = output.length > 50 && (output.includes('临床') || output.includes('实验') || output.includes('实操')); return ok; })()"
+
+  - vars:
+      resume_path: "fixtures/yi_3.md"
+      jd_path: "fixtures/JD_med.txt"   
+      match_type: "核心匹配"
+      section_name: "临床轮转"
+    assert:
+      - type: "javascript"
+        value: "(() => { const ok = output.length > 50 && (output.includes('临床') || output.includes('轮转') || output.includes('实操')); return ok; })()"
+
+
+  # 场景 5：法学领域
+  - vars:
+      resume_path: "fixtures/fa_1.md"
+      jd_path: "fixtures/JD_law.txt"   
+      match_type: "核心匹配"
+      section_name: "律所实习"
+    assert:
+      - type: "javascript"
+        value: "(() => { const ok = output.length > 50 && (output.includes('法律') || output.includes('案件') || output.includes('合同')); return ok; })()"
+        
+  - vars:
+      resume_path: "fixtures/fa_2.md"
+      jd_path: "fixtures/JD_law.txt"   
+      match_type: "核心匹配"
+      section_name: "合规审查"
+    assert:
+      - type: "icontains"
+        value: "风险"
+
+  - vars:
+      resume_path: "fixtures/fa_3.md"
+      jd_path: "fixtures/JD_law.txt"   
+      match_type: "核心匹配"
+      section_name: "律所实习"
+    assert:
+      - type: "javascript"
+        value: "output.length > 0"
